@@ -1,17 +1,21 @@
 # SECCIÓN A: clasificación y visualización
 
 def clasificar_existencia(cantidad):
-    # TODO A1: retornar la clasificación correspondiente.
-    return "Clasificación pendiente"
+    if cantidad == 0:
+        return "Sin stock"
+    if cantidad <= 4:
+        return "Crítico"
+    if cantidad <= 9:
+        return "Bajo"
+    return "Óptimo"
 
 
 def mostrar_inventario(existencias):
     print("\n--- INVENTARIO ---")
 
-    # TODO A2:
-    # Mostrar número de producto, cantidad y clasificación.
-
-    print(existencias)
+    for indice, cantidad in enumerate(existencias, start=1):
+        clasificacion = clasificar_existencia(cantidad)
+        print(f"Producto {indice}: {cantidad} unidades - {clasificacion}")
 
 
 # SECCIÓN B: validación de entradas
@@ -33,15 +37,14 @@ def pedir_entero_en_rango(mensaje, minimo, maximo):
 # SECCIÓN C: operaciones de inventario
 
 def retirar_unidades(disponible, cantidad):
-    # TODO C1:
-    # Si no hay unidades suficientes, informar y retornar disponible.
-    # Si hay suficientes, retornar disponible - cantidad.
-    return disponible
+    if cantidad > disponible:
+        print("No hay unidades suficientes.")
+        return disponible
+    return disponible - cantidad
 
 
 def reponer_unidades(disponible, cantidad):
-    # TODO C2: retornar disponible + cantidad.
-    return disponible
+    return disponible + cantidad
 
 
 # SECCIÓN D: programa principal
@@ -49,7 +52,11 @@ def reponer_unidades(disponible, cantidad):
 existencias = [8, 0, 4]
 
 while True:
-    # TODO D1: mostrar el menú de opciones.
+    print("\n--- MENÚ ---")
+    print("1. Mostrar inventario")
+    print("2. Retirar unidades")
+    print("3. Reponer unidades")
+    print("4. Salir")
 
     opcion = input("Elige una opción: ")
 
